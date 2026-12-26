@@ -1,0 +1,20 @@
+import numpy as np
+t = np.loadtxt('output.txt',comments='#')
+mean_t = np.mean(t)
+min_t = np.min(t)
+max_t = np.max(t)
+print(mean_t,min_t,max_t)
+
+hot_t = np.sum(t>25)
+cold_t = np.sum(t<18)
+print(hot_t,cold_t)
+days = t.reshape(10,24)
+days_mean = days.mean(axis=1)
+print(days_mean)
+k = days.argmax(axis=1)
+k1 = days.max(axis=1)
+for i in range(0,10):
+    print(f'{i+1},{k[i]},{k1[i]}')
+qwer = np.abs(days-mean_t)>3*t.std()
+print(days[qwer])
+print(qwer.sum())
